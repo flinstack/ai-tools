@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일하는 사람을 위한 AI 툴 10종 실전 비교 (2026.12) | 플린스택</title>
+<meta name="description" content="한국어로 일하는 1인 사업자·유튜버·셀러를 위한 AI 툴 10종 비교. ElevenLabs, Make.com, Suno, ChatGPT, Claude, Google Gemini, Midjourney, Runway, Notion AI, Canva Pro의 2026년 12월 공식 요금·장단점·추천 대상을 한눈에.">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="일하는 사람을 위한 AI 툴 10종 실전 비교 (2026.12)">
+<meta property="og:description" content="공식 요금·실사용 기준으로 정리한 AI 툴 10종 비교표와 툴별 추천·비추천 대상.">
+<meta property="og:type" content="website">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('aidir-theme');
+    if(!t){ t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
+<style>
+/* ===== Flinstack tone (2026-12-22 report palette) =====
+   NAVY #14263D · STEEL #2E5E8C · GOLD #C5A059 · SLATE #4A5B70
+   BG_LIGHT #F3F6FA · BG_CARD #F8FAFC · BORDER #E2E8F0 · TEXT #1E293B */
+:root{
+  --navy:#14263D;
+  --steel:#2E5E8C;
+  --steel-soft:#E8F0F8;
+  --gold:#C5A059;
+  --slate:#4A5B70;
+  --muted:#5B6B7C;
+  --bg:#F3F6FA;
+  --card:#FFFFFF;
+  --card-soft:#F8FAFC;
+  --text:#1E293B;
+  --border:#E2E8F0;
+  --border-strong:#CBD5E1;
+  --pro:#1E6B4F;
+  --pro-bg:#EAF5EF;
+  --con:#9B2C2C;
+  --con-bg:#FBEEEE;
+  --header-bg:rgba(255,255,255,.92);
+  --shadow:0 1px 2px rgba(20,38,61,.06);
+  --radius:14px;
+}
+html[data-theme="dark"]{
+  --navy:#E8EEF5;
+  --steel:#7FA9CF;
+  --steel-soft:#1C2F45;
+  --gold:#D2B072;
+  --slate:#B5C2D0;
+  --muted:#A3B1C2;
+  --bg:#0E1A29;
+  --card:#152538;
+  --card-soft:#1A2C42;
+  --text:#E8EEF5;
+  --border:#25394F;
+  --border-strong:#34506C;
+  --pro:#7AD3AA;
+  --pro-bg:#123227;
+  --con:#F0A0A0;
+  --con-bg:#3A1D1D;
+  --header-bg:rgba(14,26,41,.92);
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:"Pretendard","Pretendard Variable","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+a{color:var(--steel);text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--navy)}
+html[data-theme="dark"] a:hover{color:var(--text)}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:8px 14px;z-index:100}
+.skip:focus{left:12px;top:12px}
+
+/* ===== Header ===== */
+.site-header{position:sticky;top:0;z-index:20;background:var(--header-bg);border-bottom:1px solid var(--border);backdrop-filter:saturate(1.2) blur(6px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:58px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+.brand-mark{display:inline-grid;grid-template-columns:repeat(3,5px);gap:3px;align-items:end;width:23px;height:22px}
+.brand-mark i{display:block;border-radius:1px;background:var(--steel)}
+.brand-mark i:nth-child(1){height:14px;background:var(--slate)}
+.brand-mark i:nth-child(2){height:22px;background:var(--steel)}
+.brand-mark i:nth-child(3){height:9px;background:var(--gold)}
+.brand-name{font-weight:800;font-size:1.02rem;letter-spacing:-.01em}
+.brand-sub{font-size:.78rem;color:var(--muted);padding-left:10px;border-left:1px solid var(--border-strong);letter-spacing:.02em}
+.theme-btn{
+  appearance:none;border:1px solid var(--border-strong);background:var(--card);color:var(--text);
+  font:inherit;font-size:.82rem;font-weight:600;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;
+}
+.theme-btn:hover{border-color:var(--steel)}
+
+/* ===== Hero ===== */
+.hero{padding:44px 0 10px}
+.eyebrow{margin:0 0 10px;font-size:.78rem;font-weight:700;letter-spacing:.08em;color:var(--steel)}
+h1{margin:0 0 14px;font-size:clamp(1.65rem,4vw,2.45rem);line-height:1.3;letter-spacing:-.02em;color:var(--navy);font-weight:800}
+.lead{margin:0 0 22px;max-width:760px;font-size:1.02rem;color:var(--slate)}
+.disclosure{
+  background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);
+  border-radius:8px;padding:14px 16px;font-size:.88rem;line-height:1.6;color:var(--slate);
+  margin-bottom:22px;
+}
+.disclosure strong{color:var(--navy);font-weight:700;margin-right:6px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-btn{
+  appearance:none;border:1px solid var(--border-strong);background:var(--card);color:var(--text);
+  font:inherit;font-size:.88rem;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;line-height:1.2;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.filter-btn .n{font-size:.74rem;font-weight:700;color:var(--muted)}
+.filter-btn:hover{border-color:var(--steel)}
+.filter-btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.filter-btn[aria-pressed="true"] .n{color:rgba(255,255,255,.75)}
+html[data-theme="dark"] .filter-btn[aria-pressed="true"]{background:var(--steel);border-color:var(--steel);color:#0E1A29}
+html[data-theme="dark"] .filter-btn[aria-pressed="true"] .n{color:rgba(14,26,41,.75)}
+.filter-status{margin:12px 0 0;font-size:.8rem;color:var(--muted);min-height:1.2em}
+
+/* ===== Sections ===== */
+main{padding-bottom:30px}
+section{scroll-margin-top:70px}
+h2{font-size:clamp(1.25rem,2.4vw,1.55rem);margin:0 0 6px;letter-spacing:-.015em;color:var(--navy);font-weight:800}
+.sec-desc{margin:0 0 16px;color:var(--slate);font-size:.92rem}
+.section-block{margin-top:38px}
+
+/* ===== Compare table ===== */
+.table-scroll{
+  overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border);border-radius:12px;background:var(--card);
+  box-shadow:var(--shadow);
+}
+table{border-collapse:collapse;width:100%;min-width:900px;font-size:.86rem;line-height:1.5;table-layout:fixed}
+caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+thead th:nth-child(2),tbody td:nth-child(2){white-space:nowrap}
+thead th{background:var(--card-soft);font-size:.78rem;letter-spacing:.02em;color:var(--slate);font-weight:700;white-space:nowrap;position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[hidden]{display:none}
+tbody th{font-weight:700;color:var(--navy);white-space:nowrap}
+tbody th .mono{margin-right:6px}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+td.num small{white-space:normal}
+.tbl-tool{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:700}
+.tbl-tool:hover{text-decoration:underline}
+.mono{
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--steel);color:#fff;
+  font-size:.66rem;font-weight:800;letter-spacing:.02em;flex:0 0 auto;line-height:1;
+}
+html[data-theme="dark"] .mono{color:#0E1A29}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border-strong);color:var(--slate);white-space:nowrap;background:var(--card-soft)}
+.pill.aff{border-color:var(--gold);color:var(--gold)}
+html[data-theme="light"] .pill.aff{color:#7A5B22}
+.table-hint{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
+.footnote{font-size:.78rem;color:var(--muted);margin:10px 0 0;line-height:1.55}
+
+/* ===== Cards ===== */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:18px;align-items:start}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 20px 16px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;scroll-margin-top:76px;
+}
+.card[hidden]{display:none}
+.card-head{display:flex;gap:12px;align-items:flex-start}
+.card-tile{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:var(--steel);color:#fff;font-weight:800;font-size:.86rem;letter-spacing:.02em;flex:0 0 auto}
+html[data-theme="dark"] .card-tile{color:#0E1A29}
+.card-title-wrap{flex:1 1 auto;min-width:0}
+.card-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.cat-chip{font-size:.7rem;font-weight:700;letter-spacing:.02em;color:var(--steel);background:var(--steel-soft);padding:2px 8px;border-radius:999px}
+.badge{font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:999px;border:1px solid var(--border-strong);color:var(--muted);background:var(--card-soft);white-space:nowrap}
+.badge.used{color:var(--pro);border-color:var(--pro);background:var(--pro-bg)}
+.badge.trial{color:var(--steel);border-color:var(--steel);background:var(--steel-soft)}
+.card h3{margin:0;font-size:1.28rem;line-height:1.25;letter-spacing:-.01em;color:var(--navy);font-weight:800}
+.tagline{margin:3px 0 0;font-size:.86rem;color:var(--muted)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin:0}
+.price-grid div{padding:10px 10px 10px 0}
+.price-grid div + div{padding-left:10px;border-left:1px solid var(--border)}
+.price-grid dt{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin:0 0 2px}
+.price-grid dd{margin:0;font-size:.86rem;font-weight:700;color:var(--navy);line-height:1.4;font-variant-numeric:tabular-nums}
+.price-grid dd small{display:block;font-weight:500;font-size:.74rem;color:var(--muted);margin-top:2px}
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pc-box{border-radius:10px;padding:10px 12px}
+.pc-box h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.02em;font-weight:800}
+.pc-box ul{margin:0;padding-left:1.05em;font-size:.83rem;line-height:1.55}
+.pc-box li{margin:0 0 4px}
+.pc-box li:last-child{margin-bottom:0}
+.pros{background:var(--pro-bg)}
+.pros h4{color:var(--pro)}
+.cons{background:var(--con-bg)}
+.cons h4{color:var(--con)}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:.83rem;line-height:1.55}
+.fit h4{margin:0 0 4px;font-size:.78rem;color:var(--slate);font-weight:800;letter-spacing:.02em}
+.fit p{margin:0}
+.fit > div{border:1px solid var(--border);border-radius:10px;padding:10px 12px;background:var(--card-soft)}
+.team-note{margin:0;font-size:.82rem;line-height:1.6;color:var(--slate);background:var(--card-soft);border-left:3px solid var(--steel);border-radius:0 8px 8px 0;padding:9px 12px}
+.team-note strong{color:var(--navy)}
+.aff-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.aff-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border-radius:8px;
+  font-size:.86rem;font-weight:700;text-decoration:none;background:var(--navy);color:#fff;border:1px solid var(--navy);
+}
+.aff-btn:hover{color:#fff;text-decoration:underline}
+html[data-theme="dark"] .aff-btn{color:#0E1A29}
+.aff-btn.is-pending{background:var(--card-soft);color:var(--muted);border-color:var(--border-strong);cursor:default}
+.aff-btn.is-pending:hover{text-decoration:none;color:var(--muted)}
+.aff-caption{font-size:.76rem;color:var(--muted);line-height:1.45}
+.card-foot{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;font-size:.76rem;color:var(--muted);padding-top:4px;border-top:1px solid var(--border)}
+.card-foot a{font-weight:600}
+
+/* ===== Guide ===== */
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.guide-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}
+.guide-card .step{font-size:.72rem;font-weight:800;color:var(--steel);letter-spacing:.06em;margin:0 0 4px}
+.guide-card h3{margin:0 0 6px;font-size:1rem;color:var(--navy);font-weight:800}
+.guide-card p{margin:0;font-size:.86rem;color:var(--slate)}
+
+/* ===== Footer ===== */
+.site-footer{margin-top:40px;border-top:1px solid var(--border);background:var(--card);padding:26px 0 40px;font-size:.82rem;color:var(--muted);line-height:1.65}
+.site-footer h2{font-size:1rem;margin:0 0 8px}
+.site-footer .disclosure{margin:14px 0 18px;font-size:.8rem}
+.footer-cols{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.src-list{margin:0;padding-left:1.1em;columns:2;column-gap:22px}
+.src-list li{break-inside:avoid;margin:0 0 4px}
+.copyright{margin:20px 0 0;padding-top:14px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* ===== Responsive ===== */
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .hero{padding:28px 0 6px}
+  .pros-cons,.fit{grid-template-columns:1fr}
+  .footer-cols{grid-template-columns:1fr;gap:14px}
+  .src-list{columns:1}
+  .brand-sub{display:none}
+  .card{padding:16px 16px 14px}
+  .price-grid div{padding-right:6px}
+  .price-grid div + div{padding-left:8px}
+}
+@media (max-width:400px){
+  .header-inner{min-height:54px}
+  .theme-btn{padding:6px 10px;font-size:.78rem}
+  .card h3{font-size:1.18rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+@media print{
+  .site-header,.filters,.theme-btn,.filter-status,.aff-row{display:none !important}
+  body{background:#fff}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="플린스택 AI 툴 비교 홈">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-name">플린스택</span>
+      <span class="brand-sub">AI 툴 비교 디렉터리</span>
+    </a>
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="다크 모드로 전환">다크 모드</button>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">2026.12 기준 · 공식 요금 페이지 확인</p>
+    <h1>일하는 사람을 위한 AI 툴 10종 실전 비교</h1>
+    <p class="lead">한국어로 일하는 1인 사업자·유튜버·셀러가 실제로 돈을 내고 쓸 만한 AI 툴 10종을, 2026년 12월 공식 요금과 팀 실사용 경험을 기준으로 정리했습니다. 과장된 순위 대신 <strong>무엇을 할 수 있고, 얼마가 들고, 누구에게 맞지 않는지</strong>를 먼저 적었습니다.</p>
+
+    <div class="disclosure" role="note" aria-label="경제적 이해관계 고지">
+      <strong>경제적 이해관계 고지</strong>
+      이 페이지에는 제휴(어필리에이트) 링크가 포함되어 있으며, 링크를 통해 가입·결제하시면 운영자가 일정 수수료를 받을 수 있습니다. 수수료는 툴의 평가·순위·서술에 영향을 주지 않으며, 모든 가격과 조건은 공식 요금 페이지와 실사용 경험을 기준으로 작성했습니다. 제휴 링크가 아닌 일반 링크에는 수수료가 없습니다. (공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」 및 미국 FTC 가이드 준수)
+    </div>
+
+    <nav class="filters" id="filters" aria-label="분야별 필터">
+      <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">전체 <span class="n">10</span></button>
+      <button class="filter-btn" type="button" data-filter="video" aria-pressed="false">영상·모션 <span class="n">3</span></button>
+      <button class="filter-btn" type="button" data-filter="audio" aria-pressed="false">음성·음악 <span class="n">2</span></button>
+      <button class="filter-btn" type="button" data-filter="auto" aria-pressed="false">자동화 <span class="n">1</span></button>
+      <button class="filter-btn" type="button" data-filter="writing" aria-pressed="false">글·기획 <span class="n">4</span></button>
+    </nav>
+    <p class="filter-status" id="filterStatus" role="status" aria-live="polite">10개 툴을 모두 보고 있습니다.</p>
+  </div>
+</section>
+
+<main id="main">
+  <div class="wrap">
+
+    <section class="section-block" id="compare" aria-labelledby="compareTitle">
+      <h2 id="compareTitle">한눈에 비교</h2>
+      <p class="sec-desc">달러 가격은 세금 별도, 원화 가격은 한국 표시가(부가세 포함) 기준입니다. 가격 확인일 2026-12-23.</p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="AI 툴 10종 요금 비교표 (가로로 스크롤)">
+        <table>
+          <caption>AI 툴 10종의 분야, 무료 범위, 유료 시작가, 연간 결제가, 강점, 제휴 상태 비교</caption>
+          <colgroup>
+            <col style="width:16%">
+            <col style="width:9%">
+            <col style="width:20%">
+            <col style="width:11%">
+            <col style="width:15%">
+            <col style="width:17%">
+            <col style="width:12%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">툴</th>
+              <th scope="col">분야</th>
+              <th scope="col">무료로 쓸 수 있는 범위</th>
+              <th scope="col">유료 시작 (월)</th>
+              <th scope="col">연간 결제 시</th>
+              <th scope="col">대표 강점</th>
+              <th scope="col">제휴</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody">
+            <tr data-cat="audio">
+              <th scope="row"><a class="tbl-tool" href="#elevenlabs"><span class="mono" aria-hidden="true">EL</span>ElevenLabs</a></th>
+              <td>음성·음악</td>
+              <td>Free · 10,000크레딧/월</td>
+              <td class="num">$6 <small>Starter</small></td>
+              <td class="num">$5/월 <small>$60/년</small></td>
+              <td>한국어 더빙·음성 복제</td>
+              <td><span class="pill aff">제휴 예정</span></td>
+            </tr>
+            <tr data-cat="auto">
+              <th scope="row"><a class="tbl-tool" href="#make"><span class="mono" aria-hidden="true">MK</span>Make.com</a></th>
+              <td>자동화</td>
+              <td>Free · 1,000크레딧/월</td>
+              <td class="num">$16 <small>Core</small></td>
+              <td class="num">$12/월 <small>$144/년</small></td>
+              <td>3,500+ 앱 노코드 연결</td>
+              <td><span class="pill aff">제휴 예정</span></td>
+            </tr>
+            <tr data-cat="audio">
+              <th scope="row"><a class="tbl-tool" href="#suno"><span class="mono" aria-hidden="true">SU</span>Suno Pro</a></th>
+              <td>음성·음악</td>
+              <td>Free · 하루 50크레딧 (다운로드·상업권 없음)</td>
+              <td class="num">$10 <small>Pro</small></td>
+              <td class="num">$8/월 <small>$96/년</small></td>
+              <td>노래·BGM 생성 + 상업권</td>
+              <td><span class="pill">없음</span></td>
+            </tr>
+            <tr data-cat="writing">
+              <th scope="row"><a class="tbl-tool" href="#chatgpt"><span class="mono" aria-hidden="true">GP</span>ChatGPT</a></th>
+              <td>글·기획</td>
+              <td>Free $0</td>
+              <td class="num">$20 <small>Plus</small></td>
+              <td class="num">월 결제만 <small>개인 플랜</small></td>
+              <td>GPT-6.3 Astra·코드 모션그래픽</td>
+              <td><span class="pill">없음</span></td>
+            </tr>
+            <tr data-cat="writing">
+              <th scope="row"><a class="tbl-tool" href="#claude"><span class="mono" aria-hidden="true">CL</span>Claude</a></th>
+              <td>글·기획</td>
+              <td>Free $0 (Duet·Code 없음)</td>
+              <td class="num">$20 <small>Pro</small></td>
+              <td class="num">$17/월 <small>$200/년</small></td>
+              <td>기획·문서·Duet 에이전트</td>
+              <td><span class="pill">없음</span></td>
+            </tr>
+            <tr data-cat="writing">
+              <th scope="row"><a class="tbl-tool" href="#gemini"><span class="mono" aria-hidden="true">GM</span>Google Gemini</a></th>
+              <td>글·기획</td>
+              <td>Free $0</td>
+              <td class="num">₩29,000 <small>AI Pro</small></td>
+              <td class="num">₩290,000/년 <small>월 약 ₩24,167</small></td>
+              <td>5TB·가족 공유·Flow 영상</td>
+              <td><span class="pill">없음</span></td>
+            </tr>
+            <tr data-cat="video">
+              <th scope="row"><a class="tbl-tool" href="#midjourney"><span class="mono" aria-hidden="true">MJ</span>Midjourney</a></th>
+              <td>영상·모션</td>
+              <td>없음 (무료 플랜 없음)</td>
+              <td class="num">$10 <small>Basic</small></td>
+              <td class="num">$8/월 <small>$96/년</small></td>
+              <td>이미지 미감 + 짧은 영상</td>
+              <td><span class="pill">없음</span></td>
+            </tr>
+            <tr data-cat="video">
+              <th scope="row"><a class="tbl-tool" href="#runway"><span class="mono" aria-hidden="true">RW</span>Runway</a></th>
+              <td>영상·모션</td>
+              <td>Free · 125크레딧 1회</td>
+              <td class="num">$15 <small>Standard</small></td>
+              <td class="num">$12/월 <small>$144/년</small></td>
+              <td>Gen-4.5 영상 생성·업스케일</td>
+              <td><span class="pill">Rewards 코드</span></td>
+            </tr>
+            <tr data-cat="writing">
+              <th scope="row"><a class="tbl-tool" href="#notion"><span class="mono" aria-hidden="true">NO</span>Notion AI</a></th>
+              <td>글·기획</td>
+              <td>Free $0 (AI 체험판만)</td>
+              <td class="num">$20/좌석 <small>Business · 연 결제</small></td>
+              <td class="num">$20/좌석/월 <small>월 결제 $24</small></td>
+              <td>문서·DB·에이전트·회의록</td>
+              <td><span class="pill">신규 접수 중단</span></td>
+            </tr>
+            <tr data-cat="video">
+              <th scope="row"><a class="tbl-tool" href="#canva"><span class="mono" aria-hidden="true">CV</span>Canva Pro</a></th>
+              <td>영상·모션</td>
+              <td>Free · 5GB · 제한적 AI</td>
+              <td class="num">₩9,900 <small>Pro</small></td>
+              <td class="num">₩8,250/월 <small>₩99,000/년</small></td>
+              <td>템플릿 360만+ · Magic Studio</td>
+              <td><span class="pill" title="Canvassador 프로그램 참여자 한정">Canvassador</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-hint">작은 화면에서는 표를 좌우로 밀어서 볼 수 있습니다.</p>
+      <p class="footnote">※ 환율·부가세·프로모션에 따라 결제 금액은 달라집니다. 첫 달 할인(예: ElevenLabs Starter $1·Creator $11)은 1회 한정이며 정가가 아닙니다. 결제 전 각 공식 페이지에서 최종 금액을 확인하세요.</p>
+    </section>
+
+    <section class="section-block" id="cards" aria-labelledby="cardsTitle">
+      <h2 id="cardsTitle">툴별 상세</h2>
+      <p class="sec-desc">카드마다 <strong>추천 대상 · 비추천 대상 · 실제 장단점</strong>을 적었습니다. “팀 실사용” 표시는 운영자가 직접 계정을 만들어 써 본 툴, “조사” 표시는 공식 요금·약관만 확인한 툴입니다.</p>
+
+      <div class="card-grid" id="cardGrid">
+
+        <!-- ========== 1. ElevenLabs ========== -->
+        <article class="card" id="elevenlabs" data-cat="audio" aria-labelledby="t-elevenlabs">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">EL</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">음성·음악</span>
+                <span class="badge trial">팀 사용 경험 (Free)</span>
+              </div>
+              <h3 id="t-elevenlabs">ElevenLabs</h3>
+              <p class="tagline">AI 음성 합성 · 목소리 복제 · 다국어 더빙</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free<small>10,000크레딧/월</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$6/월<small>Starter · 연 $5/월</small></dd></div>
+            <div><dt>대표 플랜</dt><dd>$22/월<small>Creator · 121,000크레딧</small></dd></div>
+          </dl>
+          <!-- 제휴 링크 자리 (승인 대기). 활성화: index.html 하단 AFFILIATE_LINKS.elevenlabs 에 파트너 링크 입력 -->
+          <div class="aff-row">
+            <a class="aff-btn is-pending" href="#" data-affiliate="elevenlabs" aria-disabled="true">제휴 링크 준비 중</a>
+            <span class="aff-caption">파트너 승인 후 공식 제휴 링크로 연결됩니다.</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>한국어 억양·발음이 자연스러워 쇼츠 내레이션·더빙에 바로 쓸 수 있음</li>
+                <li>더빙 스튜디오와 음성 복제(Instant·Professional)로 한 목소리를 여러 언어로 유지</li>
+                <li>유료 플랜은 미사용 크레딧 최대 2개월 이월(잔액 한도 3배)</li>
+                <li>연 결제 시 2개월 무료 — Starter $60/년·Creator $220/년</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>크레딧 소모가 큼 — TTS 1크레딧/문자, 더빙은 분당 2,000~13,500크레딧</li>
+                <li>무료 플랜은 상업용 라이선스 없음, 한국어 API 호출 제한(팀 Free 계정 402 확인)</li>
+                <li>Starter 월 30,000크레딧은 약 30분 분량이라 금방 소진</li>
+                <li>첫 달 할인($1·$11)은 1회 한정</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>유튜브·쇼츠 더빙, AI 목소리 내레이션을 붙이려는 1인 크리에이터</p></div>
+            <div><h4>비추천 대상</h4><p>대량 음성을 무제한으로 뽑아야 하는 작업(크레딧 과금), 음성 복제 동의 절차를 감당하기 어려운 경우</p></div>
+          </div>
+          <p class="team-note"><strong>팀 메모</strong> · Free 플랜으로 연동을 시험했고 한국어 API가 402로 막혀 유료 전환이 필요함을 확인했습니다. 2026-12-22 크리에이터 제휴 신청을 제출해 승인·정산 수단 등록을 기다리는 중입니다.</p>
+          <div class="card-foot">
+            <span>무료 시작 가능</span>
+            <a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 2. Make.com ========== -->
+        <article class="card" id="make" data-cat="auto" aria-labelledby="t-make">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">MK</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">자동화</span>
+                <span class="badge">도입 검토 중</span>
+              </div>
+              <h3 id="t-make">Make.com</h3>
+              <p class="tagline">노코드 워크플로 자동화 · 3,500+ 앱 연결</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free<small>1,000크레딧/월</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$16/월<small>Core · 연 $12/월</small></dd></div>
+            <div><dt>대표 플랜</dt><dd>$28/월<small>Pro · 연 $21/월</small></dd></div>
+          </dl>
+          <!-- 제휴 링크 자리 (승인 대기). 활성화: index.html 하단 AFFILIATE_LINKS.make 에 파트너 링크 입력 -->
+          <div class="aff-row">
+            <a class="aff-btn is-pending" href="#" data-affiliate="make" aria-disabled="true">제휴 링크 준비 중</a>
+            <span class="aff-caption">파트너 승인 후 공식 제휴 링크로 연결됩니다.</span>
+          </div>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>Gmail·Sheets·텔레그램·SNS 등 3,500+ 앱을 시각적 시나리오로 연결</li>
+                <li>Core 연 결제 $12/월 — 무제한 활성 시나리오, 1분 단위 스케줄, Make API</li>
+                <li>라우터·필터·오류 처리 모듈은 크레딧 미차감</li>
+                <li>무료 1,000크레딧/월로 먼저 검증해 볼 수 있음</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>모든 모듈 실행이 크레딧 차감 — 새 데이터가 없어도 폴링 확인마다 1크레딧 소모</li>
+                <li>10,000크레딧 기준 Core $16(월) → Pro $28 → Teams $51로 기능값이 빠르게 오름</li>
+                <li>2026-08-27부터 단위가 operations → credits로 변경, 연 결제는 크레딧 소멸 시점이 다름(FAQ 확인)</li>
+                <li>무료 플랜은 활성 시나리오 2개·최소 실행 간격 15분 제한</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>매일 반복되는 메일 정리·시트 기록·알림 전송을 자동화하려는 1인 사업자</p></div>
+            <div><h4>비추천 대상</h4><p>월 수만 회 실행하는 대량 루프를 싸게 돌려야 하는 경우(상위 크레딧 구간 비용 급증)</p></div>
+          </div>
+          <p class="team-note"><strong>팀 메모</strong> · 아직 실제 운영에는 쓰지 않았고, 도입과 제휴 가입을 검토 중입니다. 무료 1,000크레딧으로 메일·시트·텔레그램 자동화를 먼저 검증할 예정입니다.</p>
+          <div class="card-foot">
+            <span>무료 시작 가능</span>
+            <a href="https://www.make.com/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 3. Suno Pro ========== -->
+        <article class="card" id="suno" data-cat="audio" aria-labelledby="t-suno">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">SU</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">음성·음악</span>
+                <span class="badge used">유료 사용 중</span>
+              </div>
+              <h3 id="t-suno">Suno Pro</h3>
+              <p class="tagline">프롬프트로 완성하는 노래 · 보컬 · BGM 생성</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free<small>하루 50크레딧 · 상업권 없음</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$10/월<small>Pro · 연 $8/월($96/년)</small></dd></div>
+            <div><dt>상위 플랜</dt><dd>$30/월<small>Premier · 10,000크레딧·60곡</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>Pro $10에 2,500크레딧 + 월 20곡 다운로드 + 상업용 권리 포함</li>
+                <li>v6·v6.1·v6-wild 모델, 스템 분리 2종(오토·믹스 분리), 보컬·무보컬 모두 생성</li>
+                <li>다운로드한 곡의 상업권은 구독을 해지해도 유지(약관)</li>
+                <li>유료 플랜은 추가 크레딧·다운로드 구매 가능</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>생성은 수백 곡이지만 다운로드는 월 20곡 — 실제 병목은 크레딧이 아니라 다운로드</li>
+                <li>구독 크레딧은 이월 안 됨, 상업 이용은 공식 다운로드한 곡만(스트림 리핑 금지)</li>
+                <li>AI 생성물의 저작권 등록·플랫폼 배포는 각 플랫폼 규정을 따로 확인해야 함</li>
+                <li>공식 제휴(어필리에이트) 프로그램은 공개되어 있지 않음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>유튜브·쇼츠 BGM, 크몽 AI 음원 판매, 오리지널 곡을 저렴하게 시험하려는 크리에이터</p></div>
+            <div><h4>비추천 대상</h4><p>월 20곡 넘게 대량 납품해야 하는 작업(Premier $30 또는 추가 구매 필요), 저작권 보장을 완전히 확보해야 하는 상업 음원</p></div>
+          </div>
+          <p class="team-note"><strong>팀 실사용</strong> · 2026-12-22 Pro 1개월(16,000원 · 2027-01-22 갱신)을 구독해 2,500크레딧·20다운로드 중 2,390크레딧·20곡을 사용했습니다. 발라드 2버전과 무보컬 20트랙을 만들어 크몽 ‘AI 음원’ 파일럿(19,000원)에 올렸습니다.</p>
+          <div class="card-foot">
+            <span>무료로 생성만 체험 가능</span>
+            <a href="https://suno.com/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 4. ChatGPT ========== -->
+        <article class="card" id="chatgpt" data-cat="writing" aria-labelledby="t-chatgpt">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">GP</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">글·기획</span>
+                <span class="badge used">유료 사용 중 (Pro)</span>
+              </div>
+              <h3 id="t-chatgpt">ChatGPT / GPT-6.3 Astra</h3>
+              <p class="tagline">대화형 추론·조사 + 코드로 그리는 모션그래픽</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free $0<small>GPT-6.3 Astra 미포함</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$20/월<small>Plus · Astra 포함</small></dd></div>
+            <div><dt>상위 플랜</dt><dd>$100~<small>Pro 100·200·500</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>GPT-6.3 Astra가 2026-12-11 Plus·Pro·Business·Edu·Enterprise에 공개 — Plus도 사용량 3배</li>
+                <li>코드로 그려 렌더링하는 모델 — 설명형 모션그래픽·데이터 차트·3D 재현에 강함</li>
+                <li>이미지·오디오·비디오 이해, Deep Research, Codex, 예약 작업</li>
+                <li>Pro는 월 요금만큼 API 크레딧 포함(Pro 100=$100)</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>Plus는 Work·Codex에 5시간 사용 창 제한 — Astra는 일반 Chat이 아닌 Work/Codex에서 열림</li>
+                <li>Pro는 $100부터, 개인 플랜은 월 결제만 가능</li>
+                <li>모델 선택(6.3 Astra·6.2 Sol 등)에 따라 같은 질문도 결과 차이가 큼</li>
+                <li>공식 제휴(어필리에이트) 프로그램 없음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>코드 기반 모션그래픽·차트 영상·리서치를 한 계정에서 처리하려는 1인 제작자</p></div>
+            <div><h4>비추천 대상</h4><p>가벼운 일상 대화만 필요(Free·$8 Go로 충분), 5시간 제한을 자주 마주쳐 작업이 끊기는 헤비 유저(Pro 필요)</p></div>
+          </div>
+          <p class="team-note"><strong>팀 실사용</strong> · ChatGPT Pro에서 2026-12-22 GPT-6.3 Astra로 15초 세로 모션그래픽(1080×1920·30fps)을 추가 결제 0원으로 4분 19초에 렌더링했습니다. 내레이션·BGM을 붙인 1편 제작을 테스트 중입니다.</p>
+          <div class="card-foot">
+            <span>Plus부터 Astra 사용</span>
+            <a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 5. Claude ========== -->
+        <article class="card" id="claude" data-cat="writing" aria-labelledby="t-claude">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">CL</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">글·기획</span>
+                <span class="badge trial">팀 사용 경험 (Free·Duet)</span>
+              </div>
+              <h3 id="t-claude">Claude (Pro / Duet)</h3>
+              <p class="tagline">기획·문서·로컬 협업을 위한 Claude와 상시 에이전트 Duet</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free $0<small>Duet·Code·Projects 없음</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$20/월<small>Pro · 연 $17/월($200/년)</small></dd></div>
+            <div><dt>상위 플랜</dt><dd>$100~<small>Max · Ultra $200</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>Pro에 Claude Code·Claude Duet·Projects·Chrome 확장·Microsoft 365 포함</li>
+                <li>Duet은 아침 브리프·미팅 준비·초안을 먼저 챙기는 상시 에이전트, 민감한 행동 전 승인 요청</li>
+                <li>긴 기획서·문서 작성과 로컬 파일 협업에 강함</li>
+                <li>연 결제 시 약 15% 절약($200/년, 월 환산 $16.67)</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>Free에는 Duet·Code·Projects가 없어 유료 전환 없이는 핵심 기능을 못 씀</li>
+                <li>5시간·주간 한도가 있고 Chat·Code·Duet가 같은 한도를 공유</li>
+                <li>Duet은 일부 결제 지역에서 제공되지 않음</li>
+                <li>공식 제휴(어필리에이트) 프로그램 없음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>기획서·보고서·콘텐츠 원고를 꾸준히 쓰고, 에이전트에게 일을 맡기려는 사람</p></div>
+            <div><h4>비추천 대상</h4><p>하루 종일 대량 코드·문서를 돌려 5시간 한도가 자주 걸리는 경우(Max $100 필요)</p></div>
+          </div>
+          <p class="team-note"><strong>팀 실사용</strong> · Free 계정으로 쓰고 2026-12-22 Claude Duet을 Google Drive에 연결해 기획·문서·로컬 협업을 시험했습니다. 유료 전환 여부는 보류 중입니다.</p>
+          <div class="card-foot">
+            <span>Pro에 Duet 포함</span>
+            <a href="https://claude.com/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 6. Google Gemini ========== -->
+        <article class="card" id="gemini" data-cat="writing" aria-labelledby="t-gemini">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">GM</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">글·기획</span>
+                <span class="badge used">유료 사용 중 (AI Pro)</span>
+              </div>
+              <h3 id="t-gemini">Google Gemini (AI Pro)</h3>
+              <p class="tagline">Gemini + 5TB + Flow 영상 — 가족 공유까지</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free $0<small>기본 사용량</small></dd></div>
+            <div><dt>유료 시작</dt><dd>₩7,500/월<small>AI Plus · 400GB</small></dd></div>
+            <div><dt>대표 플랜</dt><dd>₩29,000/월<small>AI Pro · 5TB · Flow 1,000크레딧</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>AI Pro에 5TB + Gemini 4배 사용량 + Flow 월 1,000크레딧 + Flow Music 10,000크레딧</li>
+                <li>가족 공유 최대 5명(관리자 포함 6명) — 6명이 나누면 1인당 월 약 ₩4,833</li>
+                <li>Gmail·Docs·Sheets·Drive 안에서 Gemini, Gemini Notebook, Antigravity 포함</li>
+                <li>연 결제 ₩290,000 — 월 결제보다 약 16% 절약</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>Flow·Antigravity 크레딧은 가족 전체가 한도를 같이 씀</li>
+                <li>YouTube Premium Lite·Colab 등 일부 혜택은 관리자 전용</li>
+                <li>5TB도 가족 공용 풀 — 6명이면 1인 평균 약 0.83TB</li>
+                <li>통신사 결합(LG U+ ‘유독’ 등) 시 가격이 달라지고 프로모션이 변동</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>가족 여러 명이 스토리지·Gemini·Flow를 함께 쓰는 집 — 한국어 요금 메리트가 큼</p></div>
+            <div><h4>비추천 대상</h4><p>혼자 가볍게 쓰는 경우(AI Plus ₩7,500 또는 무료로 충분), Flow 영상을 대량으로 뽑는 개인(Ultra 필요)</p></div>
+          </div>
+          <p class="team-note"><strong>팀 실사용</strong> · LG유플러스 ‘유독’ 경로의 Google AI Pro를 쓰고 있고, 2026-12-22 가족 공유로 두 번째 계정에 ‘제미나이 2호’(재무·레드팀)를 붙여 Flow·Gemini를 함께 쓰기 시작했습니다.</p>
+          <div class="card-foot">
+            <span>가족 6인까지 공유</span>
+            <a href="https://one.google.com/intl/ko_kr/about/google-ai-plans/" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 7. Midjourney ========== -->
+        <article class="card" id="midjourney" data-cat="video" aria-labelledby="t-midjourney">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">MJ</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">영상·모션</span>
+                <span class="badge">공식 자료 조사</span>
+              </div>
+              <h3 id="t-midjourney">Midjourney</h3>
+              <p class="tagline">미감 중심 이미지 생성 + 짧은 영상</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>없음<small>구독 후 사용</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$10/월<small>Basic · 연 $8/월</small></dd></div>
+            <div><dt>대표 플랜</dt><dd>$30/월<small>Standard · 연 $24/월</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>V9 기반 이미지 미감이 상위권, 이미지를 짧은 영상으로 전환</li>
+                <li>Standard부터 Relax 모드 무제한 이미지, Pro부터 비공개(Stealth) 모드</li>
+                <li>연 결제 20% 할인 — Basic $96/년·Standard $288/년</li>
+                <li>한 번이라도 구독하면 일반 상업 이용 약관이 적용됨</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>무료 플랜 없음 — 써 보지 않고는 고르기 어려움</li>
+                <li>Basic($10)은 Relax 없음·SD 영상만(월 3.3패스트아워)</li>
+                <li>연 매출 $100만 이상 회사는 Pro/Mega 플랜 필수</li>
+                <li>공식 제휴(어필리에이트) 프로그램은 공개되어 있지 않음</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>썸네일·콘셉트 아트 등 스틸 이미지 품질이 중요한 채널(Standard 이상)</p></div>
+            <div><h4>비추천 대상</h4><p>프롬프트·편집을 표준화해 대량으로 찍어 내야 하는 작업(Relax 대기, 패스트아워 구조)</p></div>
+          </div>
+          <p class="team-note"><strong>팀 메모</strong> · 아직 실사용 없음 — 공식 요금·약관 페이지를 2026-12-23에 확인했습니다.</p>
+          <div class="card-foot">
+            <span>무료 플랜 없음</span>
+            <a href="https://www.midjourney.com/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 8. Runway ========== -->
+        <article class="card" id="runway" data-cat="video" aria-labelledby="t-runway">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">RW</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">영상·모션</span>
+                <span class="badge">공식 자료 조사</span>
+              </div>
+              <h3 id="t-runway">Runway</h3>
+              <p class="tagline">Gen-4.5 등 AI 영상 생성 · 4K 업스케일</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free<small>125크레딧 1회</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$15/월<small>Standard · 연 $12/월</small></dd></div>
+            <div><dt>대표 플랜</dt><dd>$35/월<small>Pro · 연 $28/월</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>Gen-4.5·Kling 4.5·Seedance 2.6 등 모델을 한 화면에서 비교</li>
+                <li>625크레딧 = Gen-4.5 약 52초(Standard), 2,250크레딧 = 약 187초(Pro)</li>
+                <li>Pro부터 4K 업스케일 무제한·커스텀 음성 복제·브랜드 키트</li>
+                <li>Max는 크레딧 1개월 이월 + HDR·ProRes 내보내기</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>모델별 크레딧 소모가 커서 Standard로는 영상이 길지 않음(5초 생성 약 60크레딧)</li>
+                <li>Standard·Pro의 월 크레딧은 이월되지 않음</li>
+                <li>‘Unlimited’ 플랜은 신규 판매 종료(기존 구독자만 유지)</li>
+                <li>Rewards 제휴는 가입 1명당 $15 정액(프로모 코드 방식) — 구독 반복 수수료가 아님</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>쇼츠·광고용 AI 영상 컷을 직접 뽑아 쓰는 크리에이터(Pro 이상)</p></div>
+            <div><h4>비추천 대상</h4><p>완성형 장편 영상을 저비용으로 만들려는 경우(크레딧이 초 단위로 소모)</p></div>
+          </div>
+          <p class="team-note"><strong>팀 메모</strong> · 아직 실사용 없음 — 공식 요금·도움말 페이지를 2026-12-23에 확인했습니다.</p>
+          <div class="card-foot">
+            <span>무료 125크레딧 1회</span>
+            <a href="https://runway.com/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 9. Notion AI ========== -->
+        <article class="card" id="notion" data-cat="writing" aria-labelledby="t-notion">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">NO</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">글·기획</span>
+                <span class="badge">공식 자료 조사</span>
+              </div>
+              <h3 id="t-notion">Notion AI</h3>
+              <p class="tagline">문서 · DB · 에이전트 · 회의록을 한곳에</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free $0<small>AI 체험판만</small></dd></div>
+            <div><dt>유료 시작</dt><dd>$10/좌석<small>Plus · 연 결제(AI 체험판)</small></dd></div>
+            <div><dt>AI 전체</dt><dd>$20/좌석<small>Business · 연 결제, 월 $24</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>Business에 Notion Agent·Custom Agents·Notetaker·Enterprise Search 포함</li>
+                <li>좌석당 매월 Standard 1,500 + Select 500 AI 크레딧</li>
+                <li>자동 회의록, DB 자동 채우기, 번역, 에이전트 자동화</li>
+                <li>무료·Plus에서도 문서·DB 기본 기능은 그대로</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>AI 전체 기능은 Business($20~24/좌석)부터 — 1인에게는 부담</li>
+                <li>크레딧 소진 시 기능이 멈추고 추가 크레딧 구매($10/1,000) 필요</li>
+                <li>Plus는 AI 체험판만 제공</li>
+                <li>제휴 프로그램은 신규 접수 중단 상태</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>팀 문서·회의록·위키를 AI로 자동화하려는 조직(좌석 2명 이상)</p></div>
+            <div><h4>비추천 대상</h4><p>1인용 메모·문서만 쓸 경우(무료·Plus로 충분), AI 기능만 따로 저렴하게 쓰고 싶은 경우</p></div>
+          </div>
+          <p class="team-note"><strong>팀 메모</strong> · 아직 실사용 없음 — 공식 요금 페이지를 2026-12-23에 확인했습니다.</p>
+          <div class="card-foot">
+            <span>AI는 Business부터</span>
+            <a href="https://www.notion.com/pricing" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+        <!-- ========== 10. Canva Pro ========== -->
+        <article class="card" id="canva" data-cat="video" aria-labelledby="t-canva">
+          <div class="card-head">
+            <span class="card-tile" aria-hidden="true">CV</span>
+            <div class="card-title-wrap">
+              <div class="card-meta">
+                <span class="cat-chip">영상·모션</span>
+                <span class="badge">공식 자료 조사</span>
+              </div>
+              <h3 id="t-canva">Canva Pro</h3>
+              <p class="tagline">템플릿 360만+ · Magic Studio · SNS 규격 변환</p>
+            </div>
+          </div>
+          <dl class="price-grid">
+            <div><dt>무료 플랜</dt><dd>Free<small>5GB · 제한적 AI</small></dd></div>
+            <div><dt>유료 시작</dt><dd>₩9,900/월<small>Pro · 1인 전용</small></dd></div>
+            <div><dt>연 결제</dt><dd>₩99,000/년<small>월 환산 ₩8,250</small></dd></div>
+          </dl>
+          <div class="pros-cons">
+            <div class="pc-box pros">
+              <h4>좋은 점</h4>
+              <ul>
+                <li>한국 요금 ₩9,900/월 — 원화 표시·부가세 포함</li>
+                <li>템플릿 360만+, 스톡 1억 4,100만+, Magic Resize·배경 제거·Magic Studio</li>
+                <li>무료 대비 AI 사용량 10배, 100GB, 브랜드 키트 5개</li>
+                <li>10개월 쓰면 연 결제가 이득(₩19,800 절약)</li>
+              </ul>
+            </div>
+            <div class="pc-box cons">
+              <h4>아쉬운 점</h4>
+              <ul>
+                <li>Pro는 1인 전용 — 팀 협업은 Business(인당 ₩13,900) 필요</li>
+                <li>AI 사용 한도 수치를 공개하지 않음(제한적·높음·더 높음)</li>
+                <li>App Store 인앱 결제는 계정에 따라 더 비싼 가격(₩14,000·₩129,000)이 뜨기도 함</li>
+                <li>제휴는 Canvassador 선정 후에만 가능</li>
+              </ul>
+            </div>
+          </div>
+          <div class="fit">
+            <div><h4>추천 대상</h4><p>카드뉴스·썸네일·상세페이지 초안을 템플릿으로 빠르게 뽑는 1인 셀러·크리에이터</p></div>
+            <div><h4>비추천 대상</h4><p>팀 여러 명이 함께 편집(Pro 계정 공유 금지), 복잡한 영상 편집이 주력인 경우</p></div>
+          </div>
+          <p class="team-note"><strong>팀 메모</strong> · 아직 실사용 없음 — 공식 한국어 요금 페이지를 2026-12-23에 확인했습니다.</p>
+          <div class="card-foot">
+            <span>한국어 UI · 원화 결제</span>
+            <a href="https://www.canva.com/pricing/" target="_blank" rel="noopener">공식 요금 페이지</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section-block" id="guide" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">처음이라면 이 순서</h2>
+      <p class="sec-desc">예산을 최소로 두고 결과물부터 확인하는 조합입니다.</p>
+      <div class="guide-grid">
+        <div class="guide-card">
+          <p class="step">STEP 1 · 음성·음악</p>
+          <h3>Suno Pro + ElevenLabs Starter</h3>
+          <p>월 $10 + $6(연 결제 시 $8 + $5). 노래·BGM은 Suno, 내레이션·더빙은 ElevenLabs. 월 2만 원 안팎으로 영상에 바로 붙일 소리가 나옵니다.</p>
+        </div>
+        <div class="guide-card">
+          <p class="step">STEP 2 · 영상·기획</p>
+          <h3>ChatGPT Plus ($20)</h3>
+          <p>GPT-6.3 Astra로 대본·차트·모션그래픽 컷까지 한 번에. 스틸·클립 품질이 필요할 때만 Midjourney·Runway를 추가합니다.</p>
+        </div>
+        <div class="guide-card">
+          <p class="step">STEP 3 · 반복 업무</p>
+          <h3>Make Core (연 $12/월)</h3>
+          <p>메일·시트·텔레그램 자동화는 무료 1,000크레딧으로 먼저 테스트한 뒤 유료로 올립니다.</p>
+        </div>
+        <div class="guide-card">
+          <p class="step">STEP 4 · 통합 구독</p>
+          <h3>Google AI Pro (₩29,000)</h3>
+          <p>가족 6명이 5TB·Gemini·Flow를 나눠 쓰면 1인당 약 ₩4,833. 통신사 결합 할인도 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>고지 및 출처</h2>
+    <div class="disclosure" role="note">
+      <strong>경제적 이해관계 고지</strong>
+      이 페이지의 일부 링크는 제휴(어필리에이트) 링크이며, 이를 통해 가입·결제가 이루어지면 운영자가 수수료를 받을 수 있습니다. 제휴 관계는 링크가 활성화되는 시점에 해당 위치에 표시됩니다. 가격·기능 평가는 공식 요금 페이지와 실사용 경험을 기준으로 독립적으로 작성했습니다.
+    </div>
+    <div class="footer-cols">
+      <div>
+        <h2 style="font-size:.92rem">확인 기준</h2>
+        <p style="margin:0">가격·요금제는 2026-12-23에 각 공식 요금 페이지와 공식 도움말에서 확인했습니다. 프로모션·환율·부가세·약관은 언제든 바뀔 수 있으므로 결제 전에 공식 페이지에서 최종 금액을 확인하세요. “팀 실사용”은 운영자가 직접 계정을 만들어 사용한 기록, “공식 자료 조사”는 공식 페이지만 확인한 툴입니다.</p>
+      </div>
+      <div>
+        <h2 style="font-size:.92rem">출처</h2>
+        <ul class="src-list">
+          <li><a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">ElevenLabs 요금</a></li>
+          <li><a href="https://www.make.com/pricing" target="_blank" rel="noopener">Make 요금</a></li>
+          <li><a href="https://suno.com/pricing" target="_blank" rel="noopener">Suno 요금</a></li>
+          <li><a href="https://chatgpt.com/pricing/" target="_blank" rel="noopener">ChatGPT 요금</a></li>
+          <li><a href="https://openai.com/index/introducing-gpt-6-3-astra/" target="_blank" rel="noopener">OpenAI GPT-6.3 Astra 발표</a></li>
+          <li><a href="https://claude.com/pricing" target="_blank" rel="noopener">Claude 요금</a></li>
+          <li><a href="https://claude.com/product/claude-duet" target="_blank" rel="noopener">Claude Duet</a></li>
+          <li><a href="https://one.google.com/intl/ko_kr/about/google-ai-plans/" target="_blank" rel="noopener">Google AI 요금(한국)</a></li>
+          <li><a href="https://www.midjourney.com/pricing" target="_blank" rel="noopener">Midjourney 요금</a></li>
+          <li><a href="https://runway.com/pricing" target="_blank" rel="noopener">Runway 요금</a></li>
+          <li><a href="https://www.notion.com/pricing" target="_blank" rel="noopener">Notion 요금</a></li>
+          <li><a href="https://www.canva.com/pricing/" target="_blank" rel="noopener">Canva 요금</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright"><span>ⓒ 2026 Flinstack · AI 툴 비교 디렉터리</span><span>가격 확인일 2026-12-23</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ===== 제휴 링크 설정 =====
+     파트너 승인 후 아래 빈 문자열에 공식 제휴 링크를 넣으면
+     data-affiliate 속성이 붙은 버튼이 자동으로 링크로 바뀝니다.
+     예: elevenlabs: "https://try.elevenlabs.io/xxxxx"
+     링크가 비어 있는 동안은 클릭이 막힌 “제휴 링크 준비 중” 상태로 남습니다. */
+  var AFFILIATE_LINKS = {
+    elevenlabs: '',
+    make: ''
+  };
+
+  var affEls = document.querySelectorAll('[data-affiliate]');
+  Array.prototype.forEach.call(affEls, function(el){
+    var key = el.getAttribute('data-affiliate');
+    var url = (AFFILIATE_LINKS[key] || '').trim();
+    if (url) {
+      el.setAttribute('href', url);
+      el.setAttribute('target', '_blank');
+      el.setAttribute('rel', 'sponsored noopener');
+      el.classList.remove('is-pending');
+      el.removeAttribute('aria-disabled');
+      el.textContent = '공식 사이트에서 시작하기 · 제휴 링크';
+      var cap = el.parentNode.querySelector('.aff-caption');
+      if (cap) cap.textContent = '제휴 링크입니다. 가입·결제 시 운영자가 수수료를 받을 수 있습니다.';
+    } else {
+      el.addEventListener('click', function(e){ e.preventDefault(); });
+    }
+  });
+
+  /* ===== 카테고리 필터 ===== */
+  var buttons = document.querySelectorAll('#filters .filter-btn');
+  var cards = document.querySelectorAll('#cardGrid .card');
+  var rows = document.querySelectorAll('#compareBody tr');
+  var status = document.getElementById('filterStatus');
+  var labels = { all:'전체', video:'영상·모션', audio:'음성·음악', auto:'자동화', writing:'글·기획' };
+
+  function applyFilter(key){
+    var shown = 0;
+    Array.prototype.forEach.call(cards, function(card){
+      var match = (key === 'all' || card.getAttribute('data-cat') === key);
+      if (match) { card.removeAttribute('hidden'); shown++; } else { card.setAttribute('hidden', ''); }
+    });
+    Array.prototype.forEach.call(rows, function(row){
+      var match = (key === 'all' || row.getAttribute('data-cat') === key);
+      if (match) { row.removeAttribute('hidden'); } else { row.setAttribute('hidden', ''); }
+    });
+    Array.prototype.forEach.call(buttons, function(btn){
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-filter') === key ? 'true' : 'false');
+    });
+    if (key === 'all') {
+      status.textContent = cards.length + '개 툴을 모두 보고 있습니다.';
+    } else {
+      status.textContent = labels[key] + ' 분야 ' + shown + '개 툴을 보고 있습니다.';
+    }
+  }
+
+  Array.prototype.forEach.call(buttons, function(btn){
+    btn.addEventListener('click', function(){
+      applyFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  /* ===== 다크/라이트 테마 ===== */
+  var root = document.documentElement;
+  var toggle = document.getElementById('themeToggle');
+
+  function syncThemeButton(){
+    var dark = root.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? '라이트 모드' : '다크 모드';
+    toggle.setAttribute('aria-label', dark ? '라이트 모드로 전환' : '다크 모드로 전환');
+  }
+  syncThemeButton();
+
+  toggle.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('aidir-theme', next); } catch(e){}
+    syncThemeButton();
+  });
+})();
+</script>
+</body>
+</html>
